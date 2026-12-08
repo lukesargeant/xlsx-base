@@ -68,6 +68,15 @@ may open what. Embedded (`?embed=1`), the grid opens and saves files over
 document that orders everyone's edits and merges concurrent ones with the
 engine; [docs/collaboration.md](docs/collaboration.md) says what it must do.
 
+## Sibling editors
+
+xlsx-base is one of three editors built the same way (a Rust engine in
+WebAssembly, a plain TypeScript view, and the same embedding protocol), so a
+host page can frame all three alike:
+
+- [docx-base](https://github.com/lukesargeant/docx-base): documents (`.docx`)
+- [pptx-base](https://github.com/lukesargeant/pptx-base): presentations (`.pptx`)
+
 ## License
 
 [Apache License 2.0](LICENSE): use it, change it and sell what you build,

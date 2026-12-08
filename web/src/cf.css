@@ -1,0 +1,81 @@
+/* Conditional formatting: data bars and icons in cells, and the menus (cf.ts). */
+
+.cfbar,
+.cfaxis,
+.cficon { position: absolute; box-sizing: border-box; pointer-events: none; }
+.cfaxis { width: 0; border-left: 1px dashed; }
+.cficon { display: flex; align-items: center; font-size: 12px; line-height: 1; }
+.cficon svg { display: block; }
+/* Text over a bar or icon lets it show through (cells are opaque to cover gridlines). */
+.cell.cfx { background: transparent; }
+/* Room for the icon before left-aligned text, as Excel leaves. */
+.cell.cfi { padding-left: 20px; }
+
+.cfpop {
+  position: fixed;
+  z-index: 11;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 1px;
+  max-height: calc(100vh - 16px);
+  overflow: auto;
+  padding: 4px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--fg);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+  font: 12px -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+}
+.cfpop[hidden] { display: none; }
+.cfpop button {
+  padding: 6px 12px;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--fg);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.cfpop button:hover:not(:disabled) { background: var(--hdr); }
+.cfpop button:disabled { opacity: 0.35; cursor: default; }
+.cfpop .danger { color: var(--err); }
+.cfpop button.primary { background: var(--accent); color: #fff; }
+.cfpop hr { width: 100%; margin: 2px 0; border: 0; border-top: 1px solid var(--line); }
+.cfhead { padding: 6px 12px 2px; color: var(--muted); font-size: 11px; font-weight: 600; }
+.cfswatches { display: flex; flex-wrap: wrap; gap: 2px; padding: 2px 8px 4px; max-width: 260px; }
+.cfswatches button { display: flex; gap: 1px; align-items: center; padding: 4px; }
+.cfbarsw { display: block; width: 28px; height: 12px; }
+.cfscale { display: block; width: 14px; height: 22px; border: 1px solid var(--line); }
+
+#cfform form { display: flex; flex-direction: column; gap: 6px; padding: 4px 8px 8px; min-width: 260px; }
+.cfrow { display: flex; gap: 6px; align-items: center; }
+.cfend { justify-content: flex-end; }
+.cfpop input,
+.cfpop select {
+  min-width: 0;
+  padding: 4px 6px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--bg);
+  color: var(--fg);
+  font: inherit;
+}
+.cfpop input[name='a'],
+.cfpop input[name='b'] { flex: 1; }
+.cfpop input[type='number'] { width: 70px; }
+.cferr { color: var(--err); min-height: 1em; padding: 0 8px; }
+.cferr:empty { display: none; }
+
+#cfmanage { min-width: min(560px, calc(100vw - 16px)); }
+.cfrules { margin: 4px 0; padding: 0; list-style: none; }
+.cfrules li { display: flex; gap: 6px; align-items: center; padding: 3px 8px; }
+.cfrules li:nth-child(odd) { background: var(--hdr); border-radius: 4px; }
+.cfrules button { padding: 2px 8px; }
+.cfsw { display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 18px; flex: none; border: 1px solid var(--line); font-size: 11px; }
+.cfdesc { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cfq { width: 110px; }
+.cfstop { display: flex; gap: 3px; align-items: center; color: var(--muted); }
+.cfnone { padding: 4px 12px; color: var(--muted); }

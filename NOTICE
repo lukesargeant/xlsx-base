@@ -1,0 +1,24 @@
+xlsx-base
+Copyright 2026 The xlsx-base contributors
+
+Licensed under the Apache License, Version 2.0 (see LICENSE). Under section
+4(d) of that license, anyone redistributing xlsx-base or a work derived from it
+must include this NOTICE file.
+
+No affiliation. xlsx-base is an independent project. It is not affiliated with,
+endorsed by or sponsored by Microsoft Corporation. Microsoft, Excel and Office
+are trademarks of Microsoft Corporation, used here only to describe the file
+formats and behaviour xlsx-base is compatible with.
+
+Your responsibility. xlsx-base is provided "AS IS", without warranties or
+conditions of any kind (sections 7 and 8 of the license). If you use, modify,
+distribute or sell xlsx-base or anything built from it, you are solely responsible
+for making sure that doing so does not infringe anyone's copyright, patents,
+trademarks, trade dress or other rights, in every place you offer it. That
+includes the product's name, its look and feel, and any resemblance to
+Microsoft Excel or other spreadsheet software. Get your own legal advice
+before offering it commercially.
+
+The license grants no right to use the name "xlsx-base" or the contributors'
+names or marks (section 6), except as needed to describe where your work
+came from.

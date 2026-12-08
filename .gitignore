@@ -1,0 +1,6 @@
+node_modules/
+dist/
+engine/target/
+web/public/xlsx_base_engine.wasm
+.DS_Store
+excel-check/

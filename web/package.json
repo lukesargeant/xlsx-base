@@ -1,0 +1,21 @@
+{
+  "name": "xlsx-base-web",
+  "private": true,
+  "version": "0.1.0",
+  "license": "Apache-2.0",
+  "type": "module",
+  "scripts": {
+    "wasm": "PATH=\"$HOME/.cargo/bin:$PATH\" cargo build --manifest-path ../engine/Cargo.toml --target wasm32-unknown-unknown --release && mkdir -p public && cp ../engine/target/wasm32-unknown-unknown/release/xlsx_base_engine.wasm public/",
+    "dev": "npm run wasm && vite",
+    "build": "npm run wasm && tsc --noEmit && vite build",
+    "test": "PATH=\"$HOME/.cargo/bin:$PATH\" cargo test --manifest-path ../engine/Cargo.toml",
+    "perf": "PATH=\"$HOME/.cargo/bin:$PATH\" cargo test --release --manifest-path ../engine/Cargo.toml --test perf -- --ignored --test-threads=1 --nocapture",
+    "test:web": "npm run wasm && vitest run"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.6",
+    "typescript": "5.8.3",
+    "vite": "6.4.6",
+    "vitest": "5.1.1"
+  }
+}

@@ -1,0 +1,11 @@
+# Security headers for the grid when it's served as static assets.
+# Everything is same-origin: the page and its WebAssembly; co-editing goes
+# through the host that embeds the grid. Cell styles are inline, hence 'unsafe-inline' for
+# styles only; scripts never run inline, so injected markup can't run code.
+# The build sets frame-ancestors from VITE_EMBED_ORIGINS ('none' when it's empty).
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: no-referrer
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
+  Cross-Origin-Opener-Policy: same-origin

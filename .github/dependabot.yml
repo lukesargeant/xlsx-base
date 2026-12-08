@@ -1,0 +1,14 @@
+# Keep dependencies current (AGENTS.md: current versions over pinned old ones).
+version: 2
+updates:
+  - package-ecosystem: cargo
+    directory: /engine
+    schedule: { interval: weekly }
+  - package-ecosystem: npm
+    directory: /web
+    schedule: { interval: weekly }
+    groups:
+      web: { patterns: ["*"] }
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: { interval: weekly }

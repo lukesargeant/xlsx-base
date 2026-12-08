@@ -1,0 +1,155 @@
+/* Data validation (validation.ts): the dropdown arrow and list, the input
+   message, circles round invalid data, the alerts and the dialog. Colours
+   come from style.css's variables, so dark mode follows. */
+
+/* Beside the active cell, as in Excel; above frozen panes and the editor. */
+.dv-arrow {
+  position: absolute;
+  z-index: 7;
+  box-sizing: border-box;
+  width: 17px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  background: var(--hdr);
+  color: var(--fg);
+  cursor: pointer;
+}
+.dv-arrow:hover { background: var(--hdr-on); }
+.dv-arrow[hidden] { display: none; }
+
+.dv-list {
+  position: absolute;
+  z-index: 8;
+  box-sizing: border-box;
+  max-width: 320px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--bg);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+  font: 13px var(--cell-font);
+  color: var(--fg);
+}
+.dv-list[hidden] { display: none; }
+.dv-filter {
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0;
+  padding: 4px 6px;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  background: transparent;
+  color: var(--fg);
+  font: inherit;
+  outline: none;
+}
+.dv-filter::placeholder { color: var(--muted); }
+.dv-items { max-height: 200px; overflow-y: auto; padding: 2px 0; }
+.dv-item { padding: 2px 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer; }
+.dv-item:hover { background: var(--hdr); }
+.dv-item.on { background: var(--accent); color: var(--bg); }
+.dv-none { padding: 4px 8px; color: var(--muted); }
+
+/* The input message: a note pinned below the cell, like Excel's. */
+.dv-tip {
+  position: absolute;
+  z-index: 6;
+  max-width: 240px;
+  padding: 6px 8px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--hdr);
+  color: var(--fg);
+  font: 12px -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  white-space: pre-wrap;
+  pointer-events: none;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+}
+.dv-tip[hidden] { display: none; }
+.dv-tip b { display: block; margin-bottom: 2px; }
+
+.dv-circles { position: absolute; inset: 0 auto auto 0; pointer-events: none; z-index: 2; }
+.dv-circle { position: absolute; box-sizing: border-box; border: 2px solid var(--err); border-radius: 50%; }
+
+/* Alerts and the dialog sit over everything. */
+.dv-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(0, 0, 0, 0.25);
+  font: 13px -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  color: var(--fg);
+}
+.dv-alert,
+.dv-dialog {
+  box-sizing: border-box;
+  width: min(420px, 100%);
+  max-height: calc(100vh - 32px);
+  overflow-y: auto;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--bg);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3);
+}
+.dv-alert-body { display: flex; gap: 12px; }
+.dv-alert h2,
+.dv-dialog h2 { margin: 0 0 6px; font-size: 14px; }
+.dv-alert p { margin: 0 0 6px; white-space: pre-wrap; }
+.dv-icon {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  color: #fff;
+}
+.dv-icon.stop { background: #c0392b; }
+.dv-icon.warning { background: #d39e00; }
+.dv-icon.information { background: #1a73e8; }
+.dv-buttons { display: flex; justify-content: flex-end; gap: 8px; margin-top: 12px; }
+.dv-buttons .left { margin-right: auto; }
+.dv-buttons button {
+  min-width: 72px;
+  padding: 5px 12px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--hdr);
+  color: var(--fg);
+  font: inherit;
+  cursor: pointer;
+}
+.dv-buttons button.primary { border-color: var(--accent); background: var(--accent); color: var(--bg); }
+
+.dv-dialog fieldset { margin: 0 0 10px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 6px; }
+.dv-dialog legend { padding: 0 4px; color: var(--muted); }
+.dv-dialog label { display: flex; align-items: center; gap: 8px; margin: 6px 0; }
+.dv-dialog label[hidden] { display: none; }
+.dv-dialog label > span,
+.dv-dialog label:not(.dv-check) { justify-content: space-between; }
+.dv-dialog input:not([type='checkbox']),
+.dv-dialog select,
+.dv-dialog textarea {
+  flex: 1;
+  max-width: 260px;
+  min-width: 0;
+  padding: 4px 6px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--bg);
+  color: var(--fg);
+  font: inherit;
+}
+.dv-dialog textarea { resize: vertical; }
+.dv-where { color: var(--muted); font-weight: 400; }
+.dv-problem { min-height: 1em; margin: 0; color: var(--err); }

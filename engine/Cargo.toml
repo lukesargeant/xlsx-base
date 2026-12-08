@@ -1,0 +1,20 @@
+[package]
+name = "xlsx-base-engine"
+version = "0.1.0"
+edition = "2021"
+description = "Spreadsheet calculation engine: formula parser, evaluator and dependency graph"
+license = "Apache-2.0"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+miniz_oxide = "0.9"
+quick-xml = "0.42"
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+strip = true
+panic = "abort"

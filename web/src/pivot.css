@@ -1,0 +1,161 @@
+/* Pivot tables: the field list, its popups, Insert PivotTable, filter buttons (pivot.ts). */
+
+#insert-pivot { display: inline-flex; align-items: center; gap: 4px; width: auto; padding: 0 6px; }
+#insert-pivot span { font-size: 12px; }
+
+body.pivot-open #sheet { margin-right: 280px; }
+body.pivot-open #tabs { margin-right: 280px; }
+
+#pivot-panel {
+  position: fixed;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  width: 280px;
+  box-sizing: border-box;
+  overflow-y: auto;
+  background: var(--bg);
+  border-left: 1px solid var(--line);
+  padding: 10px 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 12px;
+  z-index: 20;
+}
+#pivot-panel[hidden] { display: none; }
+#pivot-panel header { display: flex; align-items: baseline; gap: 8px; }
+#pivot-panel h2 { font-size: 14px; margin: 0; font-weight: 600; }
+#pivot-panel h3 { font-size: 11px; margin: 0 0 4px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; }
+#pivot-panel .pivot-name { color: var(--muted); flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#pivot-panel header button { border: 0; background: none; color: var(--muted); font-size: 18px; cursor: pointer; line-height: 1; }
+#pivot-panel ul { list-style: none; margin: 0; padding: 0; }
+.pivot-hint, .pivot-note { margin: 0; color: var(--muted); line-height: 1.4; }
+
+.pivot-fields { border: 1px solid var(--line); border-radius: 4px; max-height: 32vh; overflow-y: auto; }
+.pivot-fields li { display: flex; align-items: center; gap: 4px; padding: 3px 6px; }
+.pivot-fields li:hover { background: var(--hdr); }
+.pivot-fields label { flex: 1; display: flex; align-items: center; gap: 6px; cursor: pointer; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.pivot-filtered { color: var(--accent); }
+
+.pivot-zones { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.pivot-zone { border: 1px solid var(--line); border-radius: 4px; padding: 6px; min-height: 64px; min-width: 0; }
+.pivot-zone.over { border-color: var(--accent); background: var(--range); }
+.pivot-zone li { display: flex; align-items: center; gap: 2px; background: var(--hdr); border: 1px solid var(--line); border-radius: 3px; padding: 2px 2px 2px 6px; margin-bottom: 3px; cursor: grab; }
+.pivot-zone li.pivot-empty { background: none; border: 0; color: var(--muted); cursor: default; padding: 2px 0; }
+.pivot-chip-name { flex: 1; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.pivot-zone li button,
+.pivot-fields li button { border: 0; background: none; color: var(--muted); cursor: pointer; padding: 0 3px; font-size: 11px; }
+.pivot-zone li button:disabled { opacity: 0.3; cursor: default; }
+.pivot-zone li button:hover:not(:disabled),
+.pivot-fields li button:hover { color: var(--fg); }
+
+.pivot-opts { display: flex; flex-direction: column; gap: 4px; }
+#pivot-panel label.row,
+#pivot-popup label.row,
+#pivot-dialog label.row { display: flex; align-items: center; gap: 6px; }
+#pivot-panel footer,
+#pivot-popup .buttons,
+#pivot-dialog .buttons { display: flex; gap: 8px; justify-content: flex-end; }
+#pivot-panel footer { justify-content: space-between; margin-top: auto; padding-top: 6px; }
+
+#pivot-panel button.primary,
+#pivot-panel button.danger,
+#pivot-popup .buttons button,
+#pivot-popup button.primary,
+#pivot-popup .pivot-sort button,
+#pivot-dialog .buttons button {
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--fg);
+  border-radius: 4px;
+  padding: 4px 10px;
+  font: inherit;
+  cursor: pointer;
+}
+#pivot-panel button.primary,
+#pivot-popup button.primary,
+#pivot-dialog button.primary { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+#pivot-panel button.danger { color: var(--err); }
+
+#pivot-popup {
+  position: fixed;
+  z-index: 40;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.18);
+  padding: 8px;
+  font-size: 12px;
+  min-width: 200px;
+  max-width: 300px;
+}
+#pivot-popup[hidden] { display: none; }
+.pivot-menu { display: flex; flex-direction: column; gap: 4px; }
+.pivot-menu > button { border: 0; background: none; color: var(--fg); text-align: left; padding: 4px 6px; border-radius: 3px; font: inherit; cursor: pointer; }
+.pivot-menu > button:hover { background: var(--hdr); }
+.pivot-menu > button.danger { color: var(--err); }
+.pivot-menu hr { width: 100%; border: 0; border-top: 1px solid var(--line); margin: 2px 0; }
+.pivot-menu label,
+.pivot-form > label { display: flex; flex-direction: column; gap: 3px; }
+.pivot-filter { display: flex; flex-direction: column; gap: 6px; }
+.pivot-sort { display: flex; gap: 6px; }
+.pivot-sort button[aria-pressed='true'] { border-color: var(--accent); color: var(--accent); }
+.pivot-items { max-height: 240px; overflow-y: auto; display: flex; flex-direction: column; gap: 2px; border-top: 1px solid var(--line); padding-top: 4px; }
+.pivot-error { color: var(--err); margin: 0; min-height: 1em; }
+#pivot-popup input:not([type]),
+#pivot-popup select,
+#pivot-panel select,
+#pivot-dialog input:not([type]) {
+  font: inherit;
+  color: var(--fg);
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  padding: 3px 5px;
+}
+
+#pivot-dialog {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: rgba(0, 0, 0, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+#pivot-dialog[hidden] { display: none; }
+.pivot-form {
+  background: var(--bg);
+  color: var(--fg);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 16px;
+  width: min(340px, calc(100vw - 32px));
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.25);
+}
+.pivot-form h2 { margin: 0; font-size: 15px; }
+.pivot-form fieldset { border: 1px solid var(--line); border-radius: 4px; display: flex; flex-direction: column; gap: 6px; padding: 8px; margin: 0; }
+.pivot-form legend { color: var(--muted); padding: 0 4px; }
+
+.pivot-decor { position: absolute; left: 0; top: 0; width: 0; height: 0; z-index: 3; }
+.pivot-cellbtn {
+  position: absolute;
+  padding: 0;
+  font-size: 10px;
+  line-height: 1;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  background: var(--hdr);
+  color: var(--fg);
+  cursor: pointer;
+}
+
+@media (max-width: 700px) {
+  body.pivot-open #sheet,
+  body.pivot-open #tabs { margin-right: 0; }
+  #pivot-panel { top: auto; height: 55vh; width: 100%; border-left: 0; border-top: 1px solid var(--line); }
+}

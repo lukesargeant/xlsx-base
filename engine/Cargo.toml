@@ -10,7 +10,7 @@ crate-type = ["cdylib", "rlib"]
 
 [dependencies]
 miniz_oxide = "0.9"
-quick-xml = "0.42"
+quick-xml = "0.43"
 
 [profile.release]
 opt-level = "s"
